@@ -354,3 +354,8 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{transition:border-c
 @media (min-width:700px){.promo{width:calc(100% - 40px)}}
 /* Links do texto no tom da marca */
 .form a:not(.btn),.sheet a:not(.btn),.terms a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:2px;text-underline-offset:3px}
+/* Nome visível acima de cada campo */
+.fl{display:grid;gap:5px;margin-top:4px}
+.fl .flt{font-size:.84rem;font-weight:700;color:var(--ink);letter-spacing:.005em}
+.fl input::placeholder,.fl textarea::placeholder{color:var(--muted);opacity:.75}
+.fl .pwreq{margin-top:4px}
