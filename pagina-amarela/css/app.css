@@ -237,3 +237,21 @@ input,select,textarea{border-color:var(--line)}
 .pwreq li.ok span{background:#1E9E55;border-color:#1E9E55;color:#fff}
 :root[data-theme="dark"] .pwreq li.ok{background:#12301F;color:#7BE2A3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pwreq li.ok{background:#12301F;color:#7BE2A3}}
+
+/* Ajustes da revisão de interface (dezembro de 2026) */
+html{scroll-padding-top:16px;scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+button,a,input,select,textarea,label,.card{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+.sheet{overscroll-behavior:contain}
+/* Nomes longos de categoria quebram dentro do próprio espaço, sem invadir o vizinho */
+#chips .chip{width:76px;overflow-wrap:anywhere;hyphens:auto}
+/* Botões flutuantes: compactos no celular e fora das telas de formulário */
+.sup{display:inline-flex;align-items:center;gap:6px}
+body.fm .sup{display:none}
+body:not(.fm){padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+@media (max-width:719px){
+  .sup,.sup.sug{width:48px;height:48px;padding:0;justify-content:center;font-size:1.3rem;border-radius:50%}
+  .sup.sug{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+  .sup .sup-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
