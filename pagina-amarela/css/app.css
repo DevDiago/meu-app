@@ -237,3 +237,133 @@ input,select,textarea{border-color:var(--line)}
 .pwreq li.ok span{background:#1E9E55;border-color:#1E9E55;color:#fff}
 :root[data-theme="dark"] .pwreq li.ok{background:#12301F;color:#7BE2A3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pwreq li.ok{background:#12301F;color:#7BE2A3}}
+
+/* Ajustes da revisão de interface (dezembro de 2026) */
+html{scroll-padding-top:16px;scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+button,a,input,select,textarea,label,.card{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+.sheet{overscroll-behavior:contain}
+/* Nomes longos de categoria quebram dentro do próprio espaço, sem invadir o vizinho */
+#chips .chip{width:76px;overflow-wrap:anywhere;hyphens:auto}
+/* Botões flutuantes: compactos no celular e fora das telas de formulário */
+.sup{display:inline-flex;align-items:center;gap:6px}
+body.fm .sup{display:none}
+body:not(.fm){padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+@media (max-width:719px){
+  .sup,.sup.sug{width:48px;height:48px;padding:0;justify-content:center;font-size:1.3rem;border-radius:50%}
+  .sup.sug{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+  .sup .sup-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== Polimento visual (mantém a identidade: amarelo, ícones 3D e fachadas) ===== */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--shadow-1:0 1px 2px rgba(15,26,51,.06),0 4px 12px rgba(15,26,51,.08);--shadow-2:0 2px 4px rgba(15,26,51,.06),0 12px 28px rgba(15,26,51,.14)}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* Cabeçalho: mais respiro e compacto ao rolar */
+.top{transition:padding .25s var(--ease),border-radius .25s var(--ease)}
+.tag{transition:opacity .2s var(--ease)}
+.top.mini{padding-top:10px;padding-bottom:12px;border-radius:0 0 22px 22px}
+.top.mini .tag{display:none}
+.top.mini .brand h1{font-size:1.25rem}
+.top.mini .logo{width:34px;height:34px}
+.top.mini input{margin-top:10px;padding:12px 14px}
+.top input{border:2px solid transparent;transition:border-color .15s,box-shadow .15s}
+.top input:focus{outline:none;border-color:var(--brand-ink);box-shadow:0 0 0 4px rgba(15,26,51,.12),0 4px 14px rgba(0,0,0,.18)}
+
+/* Categorias: ícone sobe de leve ao passar o mouse */
+#chips{padding-top:16px;padding-bottom:2px}
+#chips .chip{color:var(--muted);font-weight:600}
+#chips .chip[aria-pressed="true"]{color:var(--ink)}
+#chips .chip i{transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+#chips .chip:active i{transform:scale(.94)}
+
+/* Filtros: botões arredondados no lugar do visual padrão do navegador */
+.row{padding-top:10px;padding-bottom:4px}
+.row select{appearance:none;-webkit-appearance:none;height:40px;padding:0 28px 0 14px;border-radius:999px;border:1.5px solid var(--line);background-color:var(--surface);color:var(--ink);font-weight:600;font-size:.84rem;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer;box-shadow:0 1px 2px rgba(15,26,51,.05);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A5468' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;transition:border-color .15s}
+.row select:focus-visible{border-color:var(--ink)}
+
+/* Faixa "Tem um negócio?": ícone, texto e seta */
+.promo{display:flex;align-items:center;gap:14px;width:auto;text-align:left;justify-items:start;border:0;font:inherit;padding:14px 14px 14px 16px;border-radius:22px;background:linear-gradient(135deg,#0F1A33 0%,#1E2B4D 100%);color:#FFD400;box-shadow:var(--shadow-1);position:relative;overflow:hidden;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.promo::after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.22),transparent 65%);pointer-events:none}
+.promo .pic{flex:none;width:48px;height:48px;padding:6px;border-radius:15px;background:#FFD400;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.promo .ptx{flex:1;display:grid;gap:2px;min-width:0;color:inherit;font-size:inherit}
+.promo .ptx b{font-size:1.08rem;line-height:1.2}
+.promo .ptx span{color:rgba(255,255,255,.82);font-size:.86rem;line-height:1.35}
+.promo .pgo{flex:none;width:38px;height:38px;border-radius:50%;background:#FFD400;color:#0F1A33;display:grid;place-items:center;transition:transform .18s var(--ease)}
+.promo:active{transform:scale(.985)}
+
+/* Contagem de resultados */
+.count{letter-spacing:-.01em}
+
+/* Cartões: sombra mais suave e resposta ao toque */
+.card{box-shadow:var(--shadow-1);transition:transform .2s var(--ease),box-shadow .2s var(--ease);border:1px solid rgba(15,26,51,.04)}
+.card .cover svg,.card .cover img{transition:transform .35s var(--ease)}
+.av{border-radius:16px}
+.pill{font-weight:700}
+
+/* Botões: um sistema só, secundários mais leves */
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;transition:transform .15s var(--ease),background-color .15s,border-color .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);box-shadow:0 2px 0 rgba(15,26,51,.14)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.actions .btn.wa{box-shadow:0 4px 12px rgba(20,164,77,.32)}
+.x,#lbx{border-color:var(--line)}
+
+/* Campos: foco amarelo, coerente com a marca */
+input:not([type=checkbox]):not([type=radio]),select,textarea{transition:border-color .15s,box-shadow .15s}
+.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible,.sheet input:focus-visible,.sheet textarea:focus-visible,.sheet select:focus-visible{outline:none;border-color:var(--brand-ink);box-shadow:0 0 0 4px rgba(255,204,0,.45)}
+
+/* Plano e painel */
+.plan{box-shadow:var(--shadow-1);border:1px solid var(--line)}
+.price b{letter-spacing:-.02em}
+
+/* Barra de navegação: ícone ativo com leve destaque */
+.tab{transition:background-color .2s var(--ease),color .2s}
+.tab:active{transform:scale(.96)}
+
+/* Mouse (computador): micro-interações de passar por cima */
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+  .card:hover .cover svg,.card:hover .cover img{transform:scale(1.025)}
+  #chips .chip:hover i{transform:translateY(-2px);box-shadow:0 6px 14px rgba(15,26,51,.16),inset 0 0 0 1.5px hsl(var(--h,45),75%,72%)}
+  #chips .chip:hover{color:var(--ink)}
+  .promo:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+  .promo:hover .pgo{transform:translateX(3px)}
+  .btn:hover{transform:translateY(-1px);border-color:var(--ink)}
+  .btn.main:hover{background:#FFD633;border-color:#FFD633;box-shadow:0 4px 12px rgba(255,179,0,.35)}
+  .btn.wa:hover{background:#16B356;border-color:#16B356}
+  .row select:hover{border-color:var(--muted)}
+  .tab:not([aria-selected="true"]):hover{background:var(--bg);color:var(--ink)}
+  .sup:hover{transform:translateY(-2px)}
+}
+.sup{transition:transform .15s var(--ease)}
+
+/* Modo escuro */
+:root[data-theme="dark"] .card{border-color:rgba(255,255,255,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{border-color:rgba(255,255,255,.05)}}
+:root[data-theme="dark"] .promo{background:linear-gradient(135deg,#1C2333 0%,#252F47 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .promo{background:linear-gradient(135deg,#1C2333 0%,#252F47 100%)}}
+:root[data-theme="dark"] .row select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A7B0C0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .row select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A7B0C0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}}
+@media (min-width:700px){.promo{margin:14px 20px 4px}}
+.row{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);padding-top:2px}
+.row select{padding:0 24px 0 12px;background-position:right 10px center}
+.promo{width:calc(100% - 32px)}
+@media (min-width:700px){.promo{width:calc(100% - 40px)}}
+/* Links do texto no tom da marca */
+.form a:not(.btn),.sheet a:not(.btn),.terms a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:2px;text-underline-offset:3px}
+/* Nome visível acima de cada campo */
+.fl{display:grid;gap:5px;margin-top:4px}
+.fl .flt{font-size:.84rem;font-weight:700;color:var(--ink);letter-spacing:.005em}
+.fl input::placeholder,.fl textarea::placeholder{color:var(--muted);opacity:.75}
+.fl .pwreq{margin-top:4px}
+/* Ícones das categorias: quadradinhos com luz e volume */
+#chips .chip i{width:60px;height:60px;border-radius:20px;background:linear-gradient(180deg,hsl(var(--h,45),100%,97%) 0%,hsl(var(--h,45),90%,88%) 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2.5px 0 hsl(var(--h,45),55%,80%),inset 0 0 0 1px hsl(var(--h,45),60%,82%),0 3px 8px hsl(var(--h,45),40%,40%,.16)}
+#chips .chip i .ci{width:44px;height:44px;filter:drop-shadow(0 3px 3px rgba(15,26,51,.22))}
+#chips .chip[aria-pressed="true"] i{background:linear-gradient(180deg,#FFE066 0%,#FFC800 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2.5px 0 #E0A800,0 0 0 3px var(--brand-ink),0 4px 10px rgba(255,179,0,.35)}
+@media (hover:hover) and (pointer:fine){#chips .chip:hover i{transform:translateY(-2px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2.5px 0 hsl(var(--h,45),55%,80%),inset 0 0 0 1px hsl(var(--h,45),60%,82%),0 8px 16px hsl(var(--h,45),40%,40%,.22)}}
+.promo .pic{padding:4px}
+:root[data-theme="dark"] #chips .chip[aria-pressed="true"] i{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2.5px 0 #E0A800,0 0 0 3px #F2F4F8,0 4px 10px rgba(255,179,0,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #chips .chip[aria-pressed="true"] i{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2.5px 0 #E0A800,0 0 0 3px #F2F4F8,0 4px 10px rgba(255,179,0,.35)}}
