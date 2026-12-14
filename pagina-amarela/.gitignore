@@ -1,0 +1,11 @@
+.env
+.env.*
+node_modules/
+.DS_Store
+# chaves secretas nunca vão para o Git (service_role, webhook do pagamento)
+*.secret
+*.zip
+*.log
+.vscode/
+supabase/.temp/
+supabase/.branches/

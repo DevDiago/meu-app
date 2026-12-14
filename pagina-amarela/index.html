@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFC800">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pág. Amarela">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="preconnect" href="https://mhqvjkgtsaqhhbcbkjpg.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<title>Página Amarela</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+<div class="top"><button type="button" class="tema" id="tema" aria-label="Mudar para o modo escuro"></button><button type="button" class="acc" id="acc" hidden aria-label="Minha conta e configurações"></button><div class="brand"><div class="logo"><svg viewBox="126 90 260 350" width="22" height="30" aria-hidden="true"><path d="M256 432C256 432 136 324 136 220a120 120 0 0 1 240 0c0 104-120 212-120 212z" fill="#FFC800"/><circle cx="256" cy="220" r="80" fill="#1D2433"/><path d="M228 268V174H258a30 30 0 0 1 0 60H228" fill="none" stroke="#FFC800" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Página Amarela</h1></div>
+<p class="tag">Quem <mark>resolve</mark>, você encontra aqui.</p>
+<input id="q" type="search" list="sg" placeholder="Buscar serviço, ex.: eletricista" aria-label="Buscar serviço"><datalist id="sg"></datalist></div>
+<section id="home">
+<div class="chipw"><button type="button" class="chipar l" id="chipL" aria-label="Categorias anteriores" hidden>‹</button><div class="chips" id="chips"></div><button type="button" class="chipar r" id="chipR" aria-label="Mais categorias">›</button></div>
+<div class="row">
+<select id="city" aria-label="Cidade"></select>
+<select id="min" aria-label="Avaliação mínima"><option value="0">Qualquer nota</option><option value="4">4★ ou mais</option><option value="4.5">4,5★ ou mais</option></select>
+<select id="sort" aria-label="Ordenar"><option value="rating">Melhores</option><option value="reviews">Mais avaliados</option><option value="name">Nome A–Z</option></select>
+</div>
+<div class="promo" id="promo"><b id="promoT">Tem um negócio?</b><span id="promoS">Cadastre seu negócio e receba mais clientes com um clique</span></div>
+<div class="count" id="count"></div>
+<div class="list" id="list"></div>
+</section>
+<section id="mine" hidden><div class="form">
+<div id="m1"><h2 id="m1h">Divulgue seu serviço</h2>
+<div class="plan"><div class="price"><b class="pb">R$ 19,90</b>/mês</div><p class="gratis">1º mês grátis para todo novo cadastro</p><ul><li>Perfil na busca com foto da fachada</li><li>Galeria de até 30 fotos dos seus serviços</li><li>Avaliações de clientes</li><li>Painel exclusivo para editar seu perfil</li><li>Cancele quando quiser</li></ul></div>
+<form id="sf"><input name="n" placeholder="Nome do negócio" required><select name="c" required aria-label="Categoria do serviço"></select><input name="cid" placeholder="Cidade" required><input name="tel" inputmode="numeric" pattern="[0-9]{10,11}" title="DDD mais número, só dígitos (10 ou 11)" placeholder="WhatsApp com DDD (só números)" required><input name="email" type="email" placeholder="E-mail" required><input name="pw" type="password" minlength="8" autocomplete="new-password" placeholder="Crie uma senha" required><input name="pw2" type="password" minlength="8" autocomplete="new-password" placeholder="Confirme a senha" required><div class="demo" id="serr" hidden></div><label class="chk"><input type="checkbox" name="sp"> Mostrar senha</label><label class="chk" style="align-items:flex-start;margin:8px 0"><input type="checkbox" name="termos" required style="margin-top:3px"><span>Li e aceito os <a href="#" id="verTermos">Termos de Uso e a Política de Privacidade</a>.</span></label><button class="btn main" type="submit">Criar conta e confirmar e-mail</button></form><button class="btn" type="button" id="toLogin" style="margin-top:8px">Já tenho conta · Entrar</button></div>
+<div id="mu" hidden><h2 id="muh">Anunciar meu serviço</h2><p class="meta" id="mup">Você entrou com uma conta de cliente. Informe os dados do seu serviço para criar o seu perfil. Não precisa criar outra conta.</p><form id="uf"><input name="n" placeholder="Nome do negócio" required><select name="c" required aria-label="Categoria do serviço"></select><input name="cid" placeholder="Cidade" required><input name="tel" inputmode="numeric" pattern="[0-9]{10,11}" title="DDD mais número, só dígitos (10 ou 11)" placeholder="WhatsApp com DDD (só números)" required><div class="demo" id="uerr" hidden></div><label class="chk" style="align-items:flex-start;margin:8px 0"><input type="checkbox" name="termos" required style="margin-top:3px"><span>Li e aceito os <a href="#" id="verTermosU">Termos de Uso e a Política de Privacidade</a>.</span></label><button class="btn main" type="submit">Criar meu perfil · 1º mês grátis</button></form></div>
+<div id="mt" hidden><h2>Termos de Uso e Privacidade</h2><div class="terms" style="font-size:14px;line-height:1.5;max-height:60vh;overflow:auto;text-align:left">
+<p class="meta">Última atualização: dezembro de 2026</p>
+<h3>1. O que é a Página Amarela</h3><p>A Página Amarela é um diretório online onde profissionais e empresas divulgam seus serviços e clientes os encontram e entram em contato. Nós não prestamos os serviços anunciados e não somos parte do contrato entre o cliente e o profissional.</p>
+<h3>2. Cadastro e conta</h3><p>Para anunciar, você cria uma conta com e-mail e senha, confirma o e-mail e informa dados verdadeiros do seu negócio. Você é responsável por manter sua senha em segredo e por tudo o que for publicado na sua conta.</p>
+<h3>3. Plano e pagamento</h3><p>O plano custa <span class="pb">R$ 19,90</span> por mês. Todo novo cadastro ganha o primeiro mês grátis (30 dias), sem precisar informar forma de pagamento. Depois disso, você pode pagar por Pix (cada pagamento libera 30 dias, sem renovação automática) ou no cartão de crédito (renovação mensal automática, que você pode cancelar quando quiser). Os pagamentos são processados pelo Mercado Pago; não guardamos os dados do seu cartão. Se o plano vencer, seu perfil deixa de aparecer na busca até você renovar. Cupons de desconto, quando oferecidos, reduzem o valor do plano do seu negócio enquanto o cupom estiver em vigor; cada negócio pode usar um cupom.</p>
+<h3>4. Cancelamento e reembolso</h3><p>Você pode cancelar a assinatura no cartão a qualquer momento, e o perfil continua ativo até o fim do período já pago. Conforme o Código de Defesa do Consumidor, você pode desistir da contratação em até 7 dias após o primeiro pagamento e pedir o reembolso, entrando em contato conosco.</p>
+<h3>5. Conteúdo e regras de uso</h3><p>Você é responsável pelas fotos, textos e informações que publica e declara ter direito de usá-los. É proibido publicar conteúdo falso, ofensivo, ilegal, que viole direitos de terceiros ou que engane clientes. Podemos ocultar conteúdo ou suspender contas que descumprirem estas regras. Avaliações de clientes refletem a opinião de quem as escreveu.</p>
+<h3>6. Seus dados (LGPD)</h3><p>Coletamos os dados que você informa (nome do negócio, categoria, cidade, telefone/WhatsApp, e-mail, fotos e descrição) e dados de uso, como número de visualizações e cliques de contato do seu perfil. Usamos esses dados para operar o serviço, mostrar seu perfil na busca, processar pagamentos, enviar avisos da conta e melhorar o app. Telefone, WhatsApp e e-mail do perfil são públicos, pois servem para os clientes entrarem em contato. Não vendemos seus dados. Eles são armazenados no Supabase e os pagamentos são tratados pelo Mercado Pago. Você pode pedir acesso, correção ou exclusão dos seus dados e da sua conta a qualquer momento pelo contato abaixo.</p>
+<h3>7. Responsabilidade</h3><p>Fazemos o possível para manter o app disponível, mas ele pode ficar fora do ar por manutenção ou falhas. Não garantimos que você receberá clientes nem nos responsabilizamos pelos serviços contratados entre você e seus clientes.</p>
+<h3>8. Mudanças e contato</h3><p>Podemos atualizar estes termos; mudanças importantes serão avisadas no app ou por e-mail. Dúvidas, pedidos de dados ou de cancelamento: entre em contato pelo e-mail <a href="mailto:suporte.paginamarela@gmail.com">suporte.paginamarela@gmail.com</a> ou pelo WhatsApp <a href="https://wa.me/551151073084" target="_blank" rel="noopener">(11) 5107-3084</a>.</p>
+<h3>9. Lei aplicável</h3><p>Estes termos seguem as leis do Brasil.</p></div>
+<div class="actions"><button type="button" class="btn main" id="termosOk">Voltar ao cadastro</button></div></div>
+<div id="ml" hidden><h2>Entrar</h2><p class="meta">Acesse o painel do seu negócio.</p><form id="lf"><input name="email" type="email" autocomplete="username" placeholder="E-mail" required><input name="pw" type="password" autocomplete="current-password" placeholder="Senha" required><label class="chk"><input type="checkbox" name="sp"> Mostrar senha</label><label class="chk"><input type="checkbox" name="manter" checked> Manter conectado</label><div class="demo" id="lerr" hidden></div><button class="btn main" type="submit">Entrar</button></form><button class="btn" type="button" id="toForgot" style="margin-top:8px">Esqueci minha senha</button><button class="btn" type="button" id="toSignup" style="margin-top:8px">Criar conta</button></div>
+<div id="mc" hidden><h2>Confirme seu e-mail</h2><p>Enviamos um link de confirmação para <b id="cmail"></b>. Abra o e-mail e toque no link para ativar sua conta.</p><p class="meta">Pode levar alguns minutos. Não chegou? Veja também a caixa de spam. Se pedir um novo e-mail, use somente o mais recente: os anteriores deixam de valer.</p><div class="demo" id="cmsg" hidden></div><div class="actions"><button type="button" class="btn main" id="resend">Reenviar e-mail</button></div><button class="btn" type="button" id="cLogin" style="margin-top:8px">Já confirmei · Entrar</button></div>
+<div id="mf" hidden><h2>Recuperar senha</h2><p class="meta">Digite seu e-mail e enviaremos um link para criar uma nova senha.</p><form id="ff"><input name="email" type="email" autocomplete="username" placeholder="E-mail" required><div class="demo" id="ferr" hidden></div><button class="btn main" type="submit">Enviar link</button></form><button class="btn" type="button" id="fBack" style="margin-top:8px">Voltar para entrar</button></div>
+<div id="mr" hidden><h2>Nova senha</h2><form id="rf"><input name="pw" type="password" minlength="8" autocomplete="new-password" placeholder="Nova senha" required><input name="pw2" type="password" minlength="8" autocomplete="new-password" placeholder="Confirme a nova senha" required><label class="chk"><input type="checkbox" name="sp"> Mostrar senha</label><div class="demo" id="rerr" hidden></div><button class="btn main" type="submit">Salvar nova senha</button></form></div>
+<div id="m2" hidden><h2>Pagamento</h2>
+<p class="demo" id="pmsg" hidden></p>
+<div class="plan"><div id="rs"></div><div class="price"><b class="pf">R$ 19,90</b>/mês</div><p class="meta" id="pdesc" hidden></p></div>
+<p class="meta">Plano de <span class="pf">R$ 19,90</span> por mês, via Pix (paga a cada mês, 30 dias por pagamento) ou no cartão de crédito (renovação automática, cancele quando quiser). Tudo pelo Mercado Pago, em ambiente seguro. Ao assinar, você concorda com os Termos e a Política de Privacidade.</p>
+<div class="actions"><button class="btn main" id="pagarPix" type="button">Pagar com Pix</button><button class="btn" id="assinar" type="button">Assinar no cartão (mensal automático)</button></div>
+<div id="cupomBox" style="margin-top:14px"><p class="meta"><b>Tem um cupom?</b> Digite o código para ganhar dias grátis ou desconto no plano.</p><form id="cupomF" style="display:flex;gap:8px;align-items:stretch"><input id="cupomIn" name="cod" maxlength="30" placeholder="Código do cupom" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1;min-width:0"><button class="btn" type="submit" id="cupomBt" style="flex:none;width:auto">Aplicar</button></form><p class="demo" id="cupomMsg" hidden></p></div>
+<div id="pixBox" hidden><p class="meta"><b>Pix de <span class="pf">R$ 19,90</span> · libera 30 dias.</b> Abra o app do seu banco, escolha Pix, leia o QR Code ou use o copia e cola. O plano ativa sozinho em instantes. Vale por 30 minutos.</p><img id="pixQr" alt="QR Code do Pix" style="width:200px;height:200px;display:block;margin:8px auto"><input id="pixCopia" readonly aria-label="Pix copia e cola"><div class="actions"><button class="btn main" id="pixCopiar" type="button">Copiar código Pix</button></div></div>
+<div class="actions"><button class="btn" id="jaPaguei" type="button">Já paguei, verificar</button><button class="btn" id="voltarPainel" type="button" style="display:none">Voltar ao painel</button></div></div>
+<div id="m3" hidden><h2>Painel do profissional</h2><div class="plan" id="pinfo"></div><h3>Conversas com clientes</h3><div class="meta" id="inbox">Carregando…</div><div class="actions"><button type="button" class="btn" id="pview">Ver meu perfil e fotos</button><button type="button" class="btn" id="logout">Sair</button></div>
+<form id="nf" style="margin-top:12px">
+<div class="pv" id="pv">Foto da fachada</div>
+<label class="btn up">Escolher foto da fachada<input type="file" accept="image/*" id="nfile"></label>
+<input name="n" placeholder="Nome do negócio" required>
+<label class="meta" for="nfc" id="nfcl">Categoria do serviço (toque para mudar)</label><select name="c" id="nfc" required aria-label="Categoria do serviço"></select>
+<input name="cid" placeholder="Cidade" required>
+<input name="tel" inputmode="numeric" placeholder="WhatsApp com DDD (só números)" required>
+<input name="email" type="email" placeholder="E-mail" required>
+<textarea name="d" rows="4" maxlength="600" placeholder="Descreva o que você faz: serviços, região atendida e horários" required></textarea>
+<label class="meta" for="hd">Horário de atendimento</label><select name="hd" id="hd" aria-label="Dias de atendimento"><option value="">Dias de atendimento</option><option>Seg a sex</option><option>Seg a sáb</option><option>Todos os dias</option><option>Sáb e dom</option></select><div class="actions"><label class="meta" style="flex:1">Abre às<input type="time" name="ha"></label><label class="meta" style="flex:1">Fecha às<input type="time" name="hf"></label></div>
+<input name="rg" maxlength="80" placeholder="Região atendida (ex.: Zona sul e Osasco)">
+<label class="chk"><input type="checkbox" name="on" checked> Estou online e disponível para contratar</label>
+<button class="btn main" type="submit">Salvar alterações</button>
+</form></div></div></section>
+</div>
+<button class="sup sug" id="sugBtn" type="button">💡 Sugestões</button><button class="sup" id="supBtn" type="button" aria-label="Falar com o suporte">💬 Suporte</button>
+<nav class="tabs"><div>
+<button class="tab" id="t0" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l1.5 4M18 2l-1.5 4M3 8h18l-2 11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L3 8zM3 8l2-4h14l2 4"/></svg>Vendas</button>
+<button class="tab" id="t1" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Serviços</button>
+<button class="tab" id="t2" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Login</button>
+</div></nav>
+<div class="overlay" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="overlay" id="ch"><div class="sheet" id="cs"></div></div>
+<div class="overlay" id="lb"><img id="lbi" alt="Foto ampliada"><button class="btn" id="lbx">Fechar</button><button class="nv l" id="lbp" aria-label="Anterior">‹</button><button class="nv r" id="lbn" aria-label="Próxima">›</button><div id="lbc"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "br.com.pagiamarela.app",
+    "sha256_cert_fingerprints": ["97:F2:86:9E:6F:A8:BC:49:63:6E:E1:0C:BD:B6:D9:FE:DD:2C:51:B2:44:66:9C:25:EF:2F:33:55:9E:83:C7:EE"]
+  }
+}]
