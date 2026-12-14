@@ -760,3 +760,25 @@ if(r.error){console.error(r.error);cfErr(f,r.error.code==="P0001"?"Muitas sugest
 f.reset();cfErr(f,"Obrigado! Sua sugestão foi enviada para a nossa equipe.");f.querySelector(".cfe").style.color="#1a7f37"});
 /* Cabeçalho compacto ao rolar a lista */
 (function(){var t=document.querySelector(".top");if(!t)return;var on=false;function f(){var y=window.scrollY;if(!on&&y>160){on=true;t.classList.add("mini")}else if(on&&y<40){on=false;t.classList.remove("mini")}}window.addEventListener("scroll",f,{passive:true});f()})();
+/* Botão voltar do celular: volta uma tela por vez; na tela inicial pede um segundo toque para sair */
+(function(){if(!window.history||!history.pushState)return;
+var ultimo=0;
+function arma(){try{history.pushState({pa:1},"",location.href)}catch(x){}}
+function aberto(id){var e=$(id);return e&&e.classList.contains("open")}
+function fecha(id,btn){var b=btn&&$(btn);if(b&&$(id).contains(b))b.click();if(aberto(id))$(id).classList.remove("open")}
+function voltaUmaTela(){
+  if(aberto("lb")){fecha("lb","lbx");return true}
+  if(aberto("ch")){fecha("ch","cx");return true}
+  if(aberto("ov")){fecha("ov","x");return true}
+  if($("mine")&&!$("mine").hidden){tab(1);return true}
+  if(RAMO==="produto"){switchRamo("servico");return true}
+  return false}
+try{history.replaceState({pa:0},"",location.href)}catch(x){}
+arma();
+window.addEventListener("popstate",function(e){
+  if(e.state&&e.state.pa===1)return;
+  if(voltaUmaTela()){arma();return}
+  var agora=Date.now();
+  if(agora-ultimo<2000){history.back();return}
+  ultimo=agora;toast("Toque em voltar de novo para sair");arma()});
+})();
