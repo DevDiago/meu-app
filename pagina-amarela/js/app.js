@@ -758,3 +758,5 @@ var d={texto:t.slice(0,1000)};if(f.n&&f.n.value.trim())d.nome=f.n.value.trim().s
 var b=f.querySelector("button[type=submit]");b.disabled=true;var r=await sb.from("sugestoes").insert(d);b.disabled=false;
 if(r.error){console.error(r.error);cfErr(f,r.error.code==="P0001"?"Muitas sugestões em pouco tempo. Tente de novo mais tarde.":"Não foi possível enviar agora. Tente de novo.");return}
 f.reset();cfErr(f,"Obrigado! Sua sugestão foi enviada para a nossa equipe.");f.querySelector(".cfe").style.color="#1a7f37"});
+/* Cabeçalho compacto ao rolar a lista */
+(function(){var t=document.querySelector(".top");if(!t)return;var on=false;function f(){var y=window.scrollY;if(!on&&y>160){on=true;t.classList.add("mini")}else if(on&&y<40){on=false;t.classList.remove("mini")}}window.addEventListener("scroll",f,{passive:true});f()})();
