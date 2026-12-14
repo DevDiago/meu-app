@@ -359,3 +359,11 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{transition:border-c
 .fl .flt{font-size:.84rem;font-weight:700;color:var(--ink);letter-spacing:.005em}
 .fl input::placeholder,.fl textarea::placeholder{color:var(--muted);opacity:.75}
 .fl .pwreq{margin-top:4px}
+/* Ícones das categorias: quadradinhos com luz e volume */
+#chips .chip i{width:60px;height:60px;border-radius:20px;background:linear-gradient(180deg,hsl(var(--h,45),100%,97%) 0%,hsl(var(--h,45),90%,88%) 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2.5px 0 hsl(var(--h,45),55%,80%),inset 0 0 0 1px hsl(var(--h,45),60%,82%),0 3px 8px hsl(var(--h,45),40%,40%,.16)}
+#chips .chip i .ci{width:44px;height:44px;filter:drop-shadow(0 3px 3px rgba(15,26,51,.22))}
+#chips .chip[aria-pressed="true"] i{background:linear-gradient(180deg,#FFE066 0%,#FFC800 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2.5px 0 #E0A800,0 0 0 3px var(--brand-ink),0 4px 10px rgba(255,179,0,.35)}
+@media (hover:hover) and (pointer:fine){#chips .chip:hover i{transform:translateY(-2px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2.5px 0 hsl(var(--h,45),55%,80%),inset 0 0 0 1px hsl(var(--h,45),60%,82%),0 8px 16px hsl(var(--h,45),40%,40%,.22)}}
+.promo .pic{padding:4px}
+:root[data-theme="dark"] #chips .chip[aria-pressed="true"] i{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2.5px 0 #E0A800,0 0 0 3px #F2F4F8,0 4px 10px rgba(255,179,0,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #chips .chip[aria-pressed="true"] i{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2.5px 0 #E0A800,0 0 0 3px #F2F4F8,0 4px 10px rgba(255,179,0,.35)}}
